@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boda</title>
+
+<!-- FUENTES -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    color: white;
+    overflow-x: hidden;
+    font-family: 'Playfair Display', serif;
+}
+
+/* INTRO */
+#intro {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    flex-direction: column;
+}
+
+#intro h1 {
+    font-family: "Dancing Script";
+    font-size: 3.5em;
+}
+
+#intro button {
+    margin-top: 20px;
+    padding: 14px 30px;
+    font-size: 1.3em;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+}
+
+/* FONDO FIJO */
+.bg {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url("https://i.ibb.co/kg4NRf9J/SSDSD.png") center/cover no-repeat;
+    z-index: -2;
+}
+
+/* CAPA OSCURA */
+.overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: -1;
+}
+
+/* SECCIONES */
+section {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    opacity: 0;
+    transform: scale(0.7);
+    filter: blur(15px);
+
+    transition: all 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* EFECTO APPLE */
+section.visible {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+}
+
+/* TITULO */
+h1 {
+    font-size: 4em;
+    letter-spacing: 4px;
+}
+
+/* NOMBRES */
+.script {
+    font-family: "Dancing Script";
+    font-size: 4.5em;
+}
+
+/* FRASES */
+.text {
+    font-family: "Dancing Script";
+    font-size: 3em;
+    max-width: 850px;
+    line-height: 1.5;
+}
+
+/* TARJETA */
+.card {
+    background: rgba(255,255,255,0.95);
+    color: #333;
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.7);
+    transform: scale(0.8);
+    transition: all 1s ease;
+}
+
+.card img {
+    max-width: 360px;
+    border-radius: 12px;
+}
+
+/* FINAL */
+.final {
+    font-family: "Dancing Script";
+    font-size: 3.3em;
+}
+
+/* SCROLL SUAVE */
+html {
+    scroll-behavior: smooth;
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+    <h1>✨ Tienes una sorpresa ✨</h1>
+    <button onclick="startExperience()">Abrir invitación</button>
+</div>
+
+<!-- AUDIO -->
+<audio id="music" loop>
+    <source src="https://eleven-public-cdn.elevenlabs.io/payloadcms/kmyay4odj2i.mp3">
+</audio>
+
+<div class="bg"></div>
+<div class="overlay"></div>
+
+<!-- CONTENIDO -->
+<section class="reveal">
+    <h1>NOS CASAMOS</h1>
+    <div class="script">Pamela & Alberto</div>
+</section>
+
+<section class="reveal">
+    <div class="text">
+        Hoy comienza una historia que durará toda la vida...
+    </div>
+</section>
+
+<section class="reveal">
+    <div class="text">
+        Que el amor que hoy los une crezca y perdure para siempre.
+    </div>
+</section>
+
+<section class="reveal">
+    <div class="text">
+        Que cada día esté lleno de alegría y momentos inolvidables.
+    </div>
+</section>
+
+<section class="reveal">
+    <div class="card">
+        <p style="font-size:1.6em;">Un pequeño detalle con mucho cariño 💛</p>
+        <img src="https://i.ibb.co/zVHkqL6w/deposito.jpg">
+    </div>
+</section>
+
+<section class="reveal">
+    <div class="final">
+        ¡Felicidades por su nueva vida juntos!
+    </div>
+</section>
+
+<section class="reveal">
+    <div class="final">
+        Atentamente, Juan Carlos Chambi Suaña 😊
+    </div>
+</section>
+
+<script>
+function startExperience() {
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("music").play();
+}
+
+const reveals = document.querySelectorAll(".reveal");
+
+function revealOnScroll() {
+    const trigger = window.innerHeight * 0.8;
+
+    reveals.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+
+        if (top < trigger) {
+            el.classList.add("visible");
+        }
+    });
+}
+
+window.addEventListener("scroll", revealOnScroll);
+revealOnScroll();
+</script>
+
+</body>
+</html>
